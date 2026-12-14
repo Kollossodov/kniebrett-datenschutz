@@ -34,7 +34,7 @@ E-Mail: tim.oliver.schmidt@gmail.com
   <li>Kniebrett ist ein digitales Flugbuch für Piloten. Alle Daten, die die App erfasst, werden <strong>ausschließlich lokal auf Ihrem Gerät</strong> gespeichert.</li>
   <li>Die App hat <strong>keinen eigenen Server</strong> und kein Benutzerkonto. Der Entwickler erhält keine Ihrer Daten.</li>
   <li>Die App enthält <strong>keine Werbung, keine Analyse- und keine Tracking-Dienste</strong>.</li>
-  <li>Daten verlassen Ihr Gerät nur, wenn Sie das selbst veranlassen, etwa über ein Synchronisations-Plugin (Abschnitt 5) oder über die Android-Datensicherung (Abschnitt 6).</li>
+  <li>Ihre Daten verlassen Ihr Gerät nur, wenn Sie das selbst veranlassen, etwa über ein Synchronisations-Plugin (Abschnitt 5) oder über die Android-Datensicherung (Abschnitt 6). Davon unabhängig übermittelt die eingebundene Texterkennung von Google Diagnosedaten an Google, aber keine Bilder und keine Flugdaten (Abschnitt 3.7).</li>
 </ul>
 
 <h2>3. Welche Daten die App verarbeitet</h2>
@@ -61,16 +61,15 @@ E-Mail: tim.oliver.schmidt@gmail.com
 <p>Sie können die F-Schlepp-Karte fotografieren oder scannen. Aus dem Bild liest die App Pilot, Verein, Kennzeichen und Muster aus. Die Fotos werden verkleinert im privaten Speicher der App abgelegt. Fotos, die keinem Flug mehr zugeordnet sind, löscht die App nach 24 Stunden.</p>
 <p>Dafür nutzt die App Komponenten von Google:</p>
 <ul>
-  <li><strong>ML Kit Texterkennung</strong>: Die Texterkennung läuft vollständig auf Ihrem Gerät. Bilder und erkannter Text werden nicht an Google gesendet.</li>
-  <li><strong>ML Kit Dokumentenscanner</strong>: Diese Funktion stellen die Google-Play-Dienste bereit. Laut Google erfolgt die Verarbeitung der Bilder auf dem Gerät. Die Google-Play-Dienste können jedoch Modelle herunterladen sowie Diagnose- und Nutzungsdaten über die Funktion an Google übermitteln, ohne Bildinhalte. Verantwortlich dafür ist Google; Einzelheiten finden Sie in den <a href="https://developers.google.com/ml-kit/terms">ML-Kit-Nutzungsbedingungen</a> und der <a href="https://policies.google.com/privacy">Datenschutzerklärung von Google</a>.</li>
+  <li><strong>ML Kit Texterkennung</strong> und <strong>ML Kit Dokumentenscanner</strong>: Beide Funktionen stellen die Google-Play-Dienste bereit. Die Bilder werden auf Ihrem Gerät verarbeitet; Bilder und erkannter Text werden nicht an Google gesendet. Die Google-Play-Dienste können die dafür nötigen Modelle herunterladen.</li>
   <li>Wahlweise kann das Foto mit Ihrer Kamera-App aufgenommen werden. Diese erhält nur Zugriff auf die eine Datei, in die sie das Foto schreibt.</li>
 </ul>
 
 <h3>3.6 Benachrichtigungen und Vibration</h3>
 <p>Die App zeigt Benachrichtigungen für laufende Aufzeichnungen an und vibriert kurz, wenn eine Zeit automatisch erfasst wurde. Dabei werden keine Daten verarbeitet oder übertragen.</p>
 
-<h3>3.7 Netzwerkstatus</h3>
-<p>Die App liest aus, ob eine Netzwerkverbindung besteht. Sie überträgt selbst keine Daten über das Internet.</p>
+<h3>3.7 Diagnosedaten von Google ML Kit</h3>
+<p>ML Kit enthält eine Komponente von Google, die Nutzungs- und Diagnosedaten zu den ML-Kit-Funktionen an Google übermittelt, zum Beispiel Informationen über das Gerät und die App, die verwendete Funktion sowie Leistungs- und Fehlerdaten. Bildinhalte und erkannter Text gehören nicht dazu. Nur für diese Übermittlung enthält die App die Berechtigungen „Internetzugriff“ und „Netzwerkstatus“; Kniebrett selbst überträgt keine Daten über das Internet. Verantwortlich für diese Daten ist Google. Einzelheiten finden Sie in den <a href="https://developers.google.com/ml-kit/terms">ML-Kit-Nutzungsbedingungen</a> und in der <a href="https://policies.google.com/privacy">Datenschutzerklärung von Google</a>.</p>
 
 <h2>4. Speicherdauer und Löschung</h2>
 <p>Ihre Daten bleiben auf dem Gerät, bis Sie sie in der App löschen, die App-Daten in den Android-Einstellungen löschen oder die App deinstallieren. Mit der Deinstallation werden alle Daten der App vom Gerät entfernt.</p>
@@ -87,7 +86,7 @@ E-Mail: tim.oliver.schmidt@gmail.com
   <li><strong>Vordergrunddienst (Standort)</strong>: Aufzeichnung und automatische Zeiterfassung im Hintergrund mit sichtbarer Benachrichtigung</li>
   <li><strong>Benachrichtigungen</strong>: Anzeige laufender Aufzeichnungen</li>
   <li><strong>Vibration</strong>: Rückmeldung bei automatisch erfassten Zeiten</li>
-  <li><strong>Netzwerkstatus</strong>: Prüfung, ob eine Verbindung besteht</li>
+  <li><strong>Internetzugriff und Netzwerkstatus</strong>: nur für die Diagnosedaten von Google ML Kit (Abschnitt 3.7); Kniebrett selbst nutzt sie nicht</li>
 </ul>
 <p>Sie können Berechtigungen jederzeit in den Android-Einstellungen entziehen. Die App lässt sich dann weiter nutzen, nur ohne die jeweilige Funktion.</p>
 
