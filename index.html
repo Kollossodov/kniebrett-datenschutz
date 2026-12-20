@@ -34,13 +34,14 @@ E-Mail: tim.oliver.schmidt@gmail.com
   <li>Kniebrett ist ein digitales Flugbuch für Piloten. Alle Daten, die die App erfasst, werden <strong>ausschließlich lokal auf Ihrem Gerät</strong> gespeichert.</li>
   <li>Die App hat <strong>keinen eigenen Server</strong> und kein Benutzerkonto. Der Entwickler erhält keine Ihrer Daten.</li>
   <li>Die App enthält <strong>keine Werbung, keine Analyse- und keine Tracking-Dienste</strong>.</li>
-  <li>Ihre Daten verlassen Ihr Gerät nur, wenn Sie das selbst veranlassen, etwa über ein Synchronisations-Plugin (Abschnitt 5) oder über die Android-Datensicherung (Abschnitt 6). Davon unabhängig übermittelt die eingebundene Texterkennung von Google Diagnosedaten an Google, aber keine Bilder und keine Flugdaten (Abschnitt 3.7).</li>
+  <li>Ihre Daten verlassen Ihr Gerät nur, wenn Sie das selbst veranlassen, etwa über ein Synchronisations-Plugin (Abschnitt 5), über die Android-Datensicherung (Abschnitt 6) oder indem Sie eine erzeugte BWLV-Dokumentation teilen (Abschnitt 3.8). Davon unabhängig übermittelt die eingebundene Texterkennung von Google Diagnosedaten an Google, aber keine Bilder und keine Flugdaten (Abschnitt 3.7).</li>
+  <li>Nur wenn Sie Außenlandeübungen markieren, fragt die App für deren Positionen die Geländehöhe beim Dienst Open-Meteo ab. Dabei werden nur Koordinaten übertragen, keine Namen und keine weiteren Flugdaten (Abschnitt 3.8).</li>
 </ul>
 
 <h2>3. Welche Daten die App verarbeitet</h2>
 
 <h3>3.1 Flugdaten</h3>
-<p>Datum, Start- und Landezeiten, Start- und Landeplatz, Luftfahrzeug (Kennzeichen, Muster), Anzahl der Landungen sowie Ihre Eingaben zu Besatzung und Schulflug. Diese Daten geben Sie selbst ein, oder die App ermittelt sie automatisch (Abschnitt 3.3).</p>
+<p>Datum, Start- und Landezeiten, Start- und Landeplatz, Luftfahrzeug (Kennzeichen, Muster), Anzahl der Landungen, markierte Außenlandeübungen (Abschnitt 3.8) sowie Ihre Eingaben zu Besatzung und Schulflug. Diese Daten geben Sie selbst ein, oder die App ermittelt sie automatisch (Abschnitt 3.3).</p>
 
 <h3>3.2 Personendaten von Piloten</h3>
 <p>Für die Auswahl von Pilot und Copilot können Sie Personen anlegen: Vor- und Nachname, optional eine Mitgliedsnummer im Vereinsverwaltungssystem (AVACS) und die Angabe, ob die Person Flugschüler ist. Es kann sich dabei um Daten Dritter handeln, zum Beispiel von Vereinskameraden oder Fluglehrern. Bitte tragen Sie nur Personen ein, mit denen Sie tatsächlich fliegen.</p>
@@ -52,7 +53,7 @@ E-Mail: tim.oliver.schmidt@gmail.com
   <li>Start- und Landezeiten automatisch zu erkennen.</li>
 </ul>
 <p>Für die automatische Erfassung läuft ein Vordergrunddienst. Er greift auch dann auf den Standort zu, wenn der Bildschirm aus ist oder die App nicht im Vordergrund ist. Solange er läuft, zeigt Android eine dauerhafte Benachrichtigung an, über die Sie ihn jederzeit beenden können. Der Dienst startet nur, wenn Sie die Funktion in der App einschalten.</p>
-<p>Gespeichert werden die ermittelten Zeiten und Flugplätze. Ihre Standortdaten werden nicht an den Entwickler oder an Dritte übermittelt.</p>
+<p>Gespeichert werden die ermittelten Zeiten und Flugplätze. Während der automatischen Erfassung hält die App außerdem die Positionen und Höhen der letzten fünf Minuten im Arbeitsspeicher, um bei einer Außenlandeübung den tiefsten Punkt zu finden; gespeichert wird davon nur dieser Punkt, wenn Sie die Übung markieren. Ihre Standortdaten werden nicht an den Entwickler übermittelt. An Dritte gehen sie nur in dem einen Fall, der in Abschnitt 3.8 beschrieben ist: die Koordinaten markierter Übungen zur Abfrage der Geländehöhe.</p>
 
 <h3>3.4 Sensoraufzeichnung</h3>
 <p>Wenn Sie die Sensoraufzeichnung starten, speichert die App GPS-Positionen, Luftdruck und Beschleunigung als Datei auf Ihrem Gerät. Aus diesen Messwerten erkennt die App Flugereignisse wie Start und Landung. Eine Aufzeichnung endet spätestens nach 10 Stunden. Die Dateien liegen im privaten Speicher der App, auf den andere Apps nicht zugreifen können.</p>
@@ -69,7 +70,12 @@ E-Mail: tim.oliver.schmidt@gmail.com
 <p>Die App zeigt Benachrichtigungen für laufende Aufzeichnungen an und vibriert kurz, wenn eine Zeit automatisch erfasst wurde. Dabei werden keine Daten verarbeitet oder übertragen.</p>
 
 <h3>3.7 Diagnosedaten von Google ML Kit</h3>
-<p>ML Kit enthält eine Komponente von Google, die Nutzungs- und Diagnosedaten zu den ML-Kit-Funktionen an Google übermittelt, zum Beispiel Informationen über das Gerät und die App, die verwendete Funktion sowie Leistungs- und Fehlerdaten. Bildinhalte und erkannter Text gehören nicht dazu. Nur für diese Übermittlung enthält die App die Berechtigungen „Internetzugriff“ und „Netzwerkstatus“; Kniebrett selbst überträgt keine Daten über das Internet. Verantwortlich für diese Daten ist Google. Einzelheiten finden Sie in den <a href="https://developers.google.com/ml-kit/terms">ML-Kit-Nutzungsbedingungen</a> und in der <a href="https://policies.google.com/privacy">Datenschutzerklärung von Google</a>.</p>
+<p>ML Kit enthält eine Komponente von Google, die Nutzungs- und Diagnosedaten zu den ML-Kit-Funktionen an Google übermittelt, zum Beispiel Informationen über das Gerät und die App, die verwendete Funktion sowie Leistungs- und Fehlerdaten. Bildinhalte und erkannter Text gehören nicht dazu. Dafür enthält die App die Berechtigungen „Internetzugriff“ und „Netzwerkstatus“. Kniebrett selbst nutzt das Internet nur für die Abfrage der Geländehöhe (Abschnitt 3.8). Verantwortlich für diese Daten ist Google. Einzelheiten finden Sie in den <a href="https://developers.google.com/ml-kit/terms">ML-Kit-Nutzungsbedingungen</a> und in der <a href="https://policies.google.com/privacy">Datenschutzerklärung von Google</a>.</p>
+
+<h3>3.8 Außenlandeübungen und BWLV-Dokumentation</h3>
+<p>Fluglehrer können während der automatischen Erfassung eine Außenlandeübung ohne Aufsetzen markieren. Gespeichert werden Zeit, Position und Höhe des tiefsten Punkts, die Geländehöhe an dieser Stelle und die daraus berechnete Höhe über Grund. Die Übungen gehören zum Flug und werden mit ihm gelöscht.</p>
+<p><strong>Abfrage der Geländehöhe bei Open-Meteo:</strong> Um die Höhe über Grund zu berechnen, sendet die App die Koordinaten der markierten Übungen an den Höhendienst von <a href="https://open-meteo.com/">Open-Meteo</a>. Ist die Höhe des Startflugplatzes nicht bekannt, werden auch dessen Koordinaten mitgesendet. Weitere Daten wie Namen, Kennzeichen oder Zeiten werden nicht übertragen. Wie bei jedem Abruf im Internet erhält Open-Meteo dabei technisch Ihre IP-Adresse. Für diese Daten ist die OpenMeteo GmbH eigenständig verantwortlich. Die Abfrage findet nur statt, wenn der Flug Übungen enthält: nach dem Markieren, beim Öffnen des Fluges und vor dem Erzeugen der Dokumentation. Ohne Internetverbindung bleibt die Höhe leer und kann im Formular von Hand eingetragen werden. Einzelheiten finden Sie in den <a href="https://open-meteo.com/en/terms">Nutzungsbedingungen und Datenschutzhinweisen von Open-Meteo</a>. Rechtsgrundlage ist die von Ihnen gewünschte Funktion (Art. 6 Abs. 1 lit. b DSGVO).</p>
+<p><strong>BWLV-Formular:</strong> Aus einem Flug mit Übungen kann die App das Formular „Dokumentation bei Unterschreiten der Sicherheitsmindesthöhe“ des BWLV ausfüllen. Das Formular wählen Sie einmal selbst aus; die App legt eine Kopie in ihrem privaten Speicher ab. Das ausgefüllte PDF enthält Flugdaten, die Positionen der Übungen sowie die Namen von Fluglehrer und Flugschüler. Es verlässt das Gerät nur, wenn Sie es über das Teilen-Menü an eine andere App weitergeben, etwa per E-Mail; für die weitere Verarbeitung gilt dann die Datenschutzerklärung dieser App bzw. des Empfängers. In der App bleibt nur das zuletzt erzeugte PDF gespeichert.</p>
 
 <h2>4. Speicherdauer und Löschung</h2>
 <p>Ihre Daten bleiben auf dem Gerät, bis Sie sie in der App löschen, die App-Daten in den Android-Einstellungen löschen oder die App deinstallieren. Mit der Deinstallation werden alle Daten der App vom Gerät entfernt.</p>
@@ -86,7 +92,7 @@ E-Mail: tim.oliver.schmidt@gmail.com
   <li><strong>Vordergrunddienst (Standort)</strong>: Aufzeichnung und automatische Zeiterfassung im Hintergrund mit sichtbarer Benachrichtigung</li>
   <li><strong>Benachrichtigungen</strong>: Anzeige laufender Aufzeichnungen</li>
   <li><strong>Vibration</strong>: Rückmeldung bei automatisch erfassten Zeiten</li>
-  <li><strong>Internetzugriff und Netzwerkstatus</strong>: nur für die Diagnosedaten von Google ML Kit (Abschnitt 3.7); Kniebrett selbst nutzt sie nicht</li>
+  <li><strong>Internetzugriff und Netzwerkstatus</strong>: für die Abfrage der Geländehöhe bei markierten Außenlandeübungen (Abschnitt 3.8) und für die Diagnosedaten von Google ML Kit (Abschnitt 3.7)</li>
 </ul>
 <p>Sie können Berechtigungen jederzeit in den Android-Einstellungen entziehen. Die App lässt sich dann weiter nutzen, nur ohne die jeweilige Funktion.</p>
 
