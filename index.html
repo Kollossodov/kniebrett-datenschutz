@@ -13,6 +13,7 @@
   .stand { color: #666; margin-top: 0; }
   address { font-style: normal; }
   ul { padding-left: 1.25rem; }
+  /* Die App zeigt den Inhalt des main-Elements ebenfalls an (PrivacyPolicy.kt): nur h1–h3, p, ul und address verwenden. */
 </style>
 </head>
 <body>
@@ -34,35 +35,48 @@ E-Mail: tim.oliver.schmidt@gmail.com
   <li>Kniebrett ist ein digitales Flugbuch für Piloten. Alle Daten, die die App erfasst, werden <strong>ausschließlich lokal auf Ihrem Gerät</strong> gespeichert.</li>
   <li>Die App hat <strong>keinen eigenen Server</strong> und kein Benutzerkonto. Der Entwickler erhält keine Ihrer Daten.</li>
   <li>Die App enthält <strong>keine Werbung, keine Analyse- und keine Tracking-Dienste</strong>.</li>
-  <li>Ihre Daten verlassen Ihr Gerät nur, wenn Sie das selbst veranlassen, etwa über ein Synchronisations-Plugin (Abschnitt 5), über die Android-Datensicherung (Abschnitt 6) oder indem Sie eine erzeugte BWLV-Dokumentation teilen (Abschnitt 3.8). Davon unabhängig übermittelt die eingebundene Texterkennung von Google Diagnosedaten an Google, aber keine Bilder und keine Flugdaten (Abschnitt 3.7).</li>
+  <li>Ihre Daten verlassen Ihr Gerät nur, wenn Sie das selbst veranlassen, etwa über ein Synchronisations-Plugin (Abschnitt 5), über die Android-Datensicherung (Abschnitt 6) oder indem Sie Flüge, Ihr Flugbuch, Sensoraufzeichnungen oder eine BWLV-Dokumentation teilen (Abschnitt 3.9). Davon unabhängig übermittelt die eingebundene Texterkennung von Google Diagnosedaten an Google, aber keine Bilder und keine Flugdaten (Abschnitt 3.7).</li>
   <li>Nur wenn Sie Außenlandeübungen markieren, fragt die App für deren Positionen die Geländehöhe beim Dienst Open-Meteo ab. Dabei werden nur Koordinaten übertragen, keine Namen und keine weiteren Flugdaten (Abschnitt 3.8).</li>
 </ul>
 
 <h2>3. Welche Daten die App verarbeitet</h2>
 
 <h3>3.1 Flugdaten</h3>
-<p>Datum, Start- und Landezeiten, Start- und Landeplatz, Luftfahrzeug (Kennzeichen, Muster), Anzahl der Landungen, markierte Außenlandeübungen (Abschnitt 3.8) sowie Ihre Eingaben zu Besatzung und Schulflug. Diese Daten geben Sie selbst ein, oder die App ermittelt sie automatisch (Abschnitt 3.3).</p>
+<p>Zu einem Flug speichert die App:</p>
+<ul>
+  <li>Datum, Off-Block-, Start-, Lande- und On-Block-Zeit sowie Zeit und Ort von Touch-and-Gos,</li>
+  <li>Start- und Landeplatz und die Anzahl der Landungen,</li>
+  <li>Luftfahrzeug, Besatzung, Ihre Funktion an Bord und ob es ein Schulflug war,</li>
+  <li>Zählerstände des Motors, getankte Mengen Kraftstoff und Öl sowie Ihre Bemerkungen,</li>
+  <li>bei F-Schlepps die Angaben und Fotos der F-Schlepp-Karte (Abschnitt 3.5),</li>
+  <li>markierte Außenlandeübungen (Abschnitt 3.8).</li>
+</ul>
+<p>Diese Daten geben Sie selbst ein, oder die App ermittelt sie automatisch (Abschnitt 3.3). Daraus berechnet sie Flugzeiten, Nachtflugzeiten, Ihr Flugbuch und die Landungen der letzten 90 Tage.</p>
+<p>Außerdem speichert die App, was Sie zur Verwaltung anlegen: Luftfahrzeuge (Kennzeichen, Muster, Klasse und Einstellungen), getankte Mengen, die noch keinem Flug zugeordnet sind, eigene Flugplätze (Name, ICAO-Kennung, Koordinaten, Höhe) und eingetragene Platzhöhen, Angaben zu Ihren Papierflugbüchern (zum Beispiel Name und Übertrag), ob Sie eine Instrumentenflugberechtigung haben oder Reisemotorsegler mit einer Segelfluglizenz fliegen, sowie die Einstellungen der App.</p>
 
 <h3>3.2 Personendaten von Piloten</h3>
-<p>Für die Auswahl von Pilot und Copilot können Sie Personen anlegen: Vor- und Nachname, optional eine Mitgliedsnummer im Vereinsverwaltungssystem (AVACS) und die Angabe, ob die Person Flugschüler ist. Es kann sich dabei um Daten Dritter handeln, zum Beispiel von Vereinskameraden oder Fluglehrern. Bitte tragen Sie nur Personen ein, mit denen Sie tatsächlich fliegen.</p>
+<p>Für die Auswahl von Pilot und Copilot können Sie Personen anlegen: Vor- und Nachname, die Angabe, ob die Person Flugschüler oder Fluglehrer ist, und welcher Eintrag Sie selbst sind. Es kann sich dabei um Daten Dritter handeln, zum Beispiel von Vereinskameraden oder Fluglehrern. Bitte tragen Sie nur Personen ein, mit denen Sie tatsächlich fliegen.</p>
 
 <h3>3.3 Standort (GPS)</h3>
 <p>Die App verwendet Ihren <strong>genauen Standort</strong>, um</p>
 <ul>
-  <li>den nächstgelegenen Flugplatz als Start- oder Landeplatz vorzuschlagen und</li>
+  <li>den nächstgelegenen Flugplatz als Start- oder Landeplatz oder als Ort eines Touch-and-Gos vorzuschlagen,</li>
+  <li>beim Anlegen eines eigenen Flugplatzes dessen Position zu übernehmen und</li>
   <li>Start- und Landezeiten automatisch zu erkennen.</li>
 </ul>
 <p>Für die automatische Erfassung läuft ein Vordergrunddienst. Er greift auch dann auf den Standort zu, wenn der Bildschirm aus ist oder die App nicht im Vordergrund ist. Solange er läuft, zeigt Android eine dauerhafte Benachrichtigung an, über die Sie ihn jederzeit beenden können. Der Dienst startet nur, wenn Sie die Funktion in der App einschalten.</p>
-<p>Gespeichert werden die ermittelten Zeiten und Flugplätze. Während der automatischen Erfassung hält die App außerdem die Positionen und Höhen der letzten fünf Minuten im Arbeitsspeicher, um bei einer Außenlandeübung den tiefsten Punkt zu finden; gespeichert wird davon nur dieser Punkt, wenn Sie die Übung markieren. Ihre Standortdaten werden nicht an den Entwickler übermittelt. An Dritte gehen sie nur in dem einen Fall, der in Abschnitt 3.8 beschrieben ist: die Koordinaten markierter Übungen zur Abfrage der Geländehöhe.</p>
+<p>Gespeichert werden die ermittelten Zeiten und Flugplätze. Während der automatischen Erfassung hält die App außerdem die Positionen und Höhen der letzten fünf Minuten im Arbeitsspeicher, um bei einer Außenlandeübung den tiefsten Punkt zu finden; gespeichert wird davon nur dieser Punkt, wenn Sie die Übung markieren. Ihre Standortdaten werden nicht an den Entwickler übermittelt. An Dritte übermittelt die App nur die Koordinaten, die in Abschnitt 3.8 für die Abfrage der Geländehöhe beschrieben sind. Darüber hinaus gehen Positionen nur dann an andere, wenn Sie selbst eine Sensoraufzeichnung oder eine BWLV-Dokumentation teilen (Abschnitt 3.9).</p>
 
 <h3>3.4 Sensoraufzeichnung</h3>
-<p>Wenn Sie die Sensoraufzeichnung starten, speichert die App GPS-Positionen, Luftdruck und Beschleunigung als Datei auf Ihrem Gerät. Aus diesen Messwerten erkennt die App Flugereignisse wie Start und Landung. Eine Aufzeichnung endet spätestens nach 10 Stunden. Die Dateien liegen im privaten Speicher der App, auf den andere Apps nicht zugreifen können.</p>
+<p>Wenn Sie die Sensoraufzeichnung starten, speichert die App laufend GPS-Positionen mit Höhe, Geschwindigkeit und Kurs, Luftdruck, Beschleunigung und Drehrate als Datei auf Ihrem Gerät. Dazu kommen Hersteller, Modell und Android-Version des Geräts, der Akkustand, das Kennzeichen des Luftfahrzeugs sowie die in der App erfassten oder geänderten Zeiten. Eine solche Datei zeigt also Ihren gesamten Flugweg. Sie dient dazu, die automatische Erkennung von Start und Landung zu prüfen und zu verbessern; die automatische Zeiterfassung (Abschnitt 3.3) funktioniert auch ohne sie. Eine Aufzeichnung endet spätestens nach 10 Stunden. Die Dateien liegen im privaten Speicher der App, auf den andere Apps nicht zugreifen können. Dort bleiben sie, bis Sie sie unter „Mehr“ löschen; an andere gehen sie nur, wenn Sie sie teilen (Abschnitt 3.9).</p>
 
 <h3>3.5 Kamera, Dokumentenscan und Texterkennung (F-Schlepp-Karte)</h3>
-<p>Sie können die F-Schlepp-Karte fotografieren oder scannen. Aus dem Bild liest die App Pilot, Verein, Kennzeichen und Muster aus. Die Fotos werden verkleinert im privaten Speicher der App abgelegt. Fotos, die keinem Flug mehr zugeordnet sind, löscht die App nach 24 Stunden.</p>
+<p>Sie können Vorder- und Rückseite der F-Schlepp-Karte fotografieren oder scannen. Aus dem Bild der Vorderseite liest die App Pilot, Verein, Kennzeichen und Muster aus.</p>
+<p>Auf der <strong>Rückseite</strong> können Anschrift und Bankverbindung des Segelflugpiloten oder seines Vereins stehen, also Daten Dritter. Die App speichert ihr Foto. Die Texterkennung nutzt sie bei der Rückseite nur, um das Foto aufrecht zu drehen; der erkannte Text wird nicht übernommen und nicht gespeichert. Bitte fotografieren Sie sie nur, wenn Sie sie für die Abrechnung brauchen.</p>
+<p>Die Fotos werden verkleinert im privaten Speicher der App abgelegt. Fotos, die keinem Flug mehr zugeordnet sind, löscht die App nach 24 Stunden.</p>
 <p>Dafür nutzt die App Komponenten von Google:</p>
 <ul>
-  <li><strong>ML Kit Texterkennung</strong> und <strong>ML Kit Dokumentenscanner</strong>: Beide Funktionen stellen die Google-Play-Dienste bereit. Die Bilder werden auf Ihrem Gerät verarbeitet; Bilder und erkannter Text werden nicht an Google gesendet. Die Google-Play-Dienste können die dafür nötigen Modelle herunterladen.</li>
+  <li><strong>ML Kit Texterkennung</strong> ist in der App enthalten, den <strong>ML Kit Dokumentenscanner</strong> stellen die Google-Play-Dienste bereit; sie können ihn dafür herunterladen. Die Bilder werden auf Ihrem Gerät verarbeitet; Bilder und erkannter Text werden nicht an Google gesendet.</li>
   <li>Wahlweise kann das Foto mit Ihrer Kamera-App aufgenommen werden. Diese erhält nur Zugriff auf die eine Datei, in die sie das Foto schreibt.</li>
 </ul>
 
@@ -75,16 +89,26 @@ E-Mail: tim.oliver.schmidt@gmail.com
 <h3>3.8 Außenlandeübungen und BWLV-Dokumentation</h3>
 <p>Fluglehrer können während der automatischen Erfassung eine Außenlandeübung ohne Aufsetzen markieren. Gespeichert werden Zeit, Position und Höhe des tiefsten Punkts, die Geländehöhe an dieser Stelle und die daraus berechnete Höhe über Grund. Die Übungen gehören zum Flug und werden mit ihm gelöscht.</p>
 <p><strong>Abfrage der Geländehöhe bei Open-Meteo:</strong> Um die Höhe über Grund zu berechnen, sendet die App die Koordinaten der markierten Übungen an den Höhendienst von <a href="https://open-meteo.com/">Open-Meteo</a>. Ist die Höhe des Startflugplatzes nicht bekannt, werden auch dessen Koordinaten mitgesendet. Weitere Daten wie Namen, Kennzeichen oder Zeiten werden nicht übertragen. Wie bei jedem Abruf im Internet erhält Open-Meteo dabei technisch Ihre IP-Adresse. Für diese Daten ist die OpenMeteo GmbH eigenständig verantwortlich. Die Abfrage findet nur statt, wenn der Flug Übungen enthält: nach dem Markieren, beim Öffnen des Fluges und vor dem Erzeugen der Dokumentation. Ohne Internetverbindung bleibt die Höhe leer und kann im Formular von Hand eingetragen werden. Einzelheiten finden Sie in den <a href="https://open-meteo.com/en/terms">Nutzungsbedingungen und Datenschutzhinweisen von Open-Meteo</a>. Rechtsgrundlage ist die von Ihnen gewünschte Funktion (Art. 6 Abs. 1 lit. b DSGVO).</p>
-<p><strong>BWLV-Formular:</strong> Aus einem Flug mit Übungen kann die App das Formular „Dokumentation bei Unterschreiten der Sicherheitsmindesthöhe“ des BWLV ausfüllen. Das Formular wählen Sie einmal selbst aus; die App legt eine Kopie in ihrem privaten Speicher ab. Das ausgefüllte PDF enthält Flugdaten, die Positionen der Übungen sowie die Namen von Fluglehrer und Flugschüler. Es verlässt das Gerät nur, wenn Sie es über das Teilen-Menü an eine andere App weitergeben, etwa per E-Mail; für die weitere Verarbeitung gilt dann die Datenschutzerklärung dieser App bzw. des Empfängers. In der App bleibt nur das zuletzt erzeugte PDF gespeichert.</p>
+<p><strong>BWLV-Formular:</strong> Aus einem Flug mit Übungen kann die App das Formular „Dokumentation bei Unterschreiten der Sicherheitsmindesthöhe“ des BWLV ausfüllen. Das Formular wählen Sie einmal selbst aus; die App legt eine Kopie in ihrem privaten Speicher ab. Das ausgefüllte PDF enthält Flugdaten, die Positionen der Übungen sowie die Namen von Fluglehrer und Flugschüler. Es verlässt das Gerät nur, wenn Sie es teilen (Abschnitt 3.9). In der App bleibt nur das zuletzt erzeugte PDF gespeichert.</p>
+
+<h3>3.9 Teilen</h3>
+<p>Auf Ihren Wunsch übergibt die App Daten über das Teilen-Menü von Android an eine App, die Sie auswählen, zum Beispiel für eine E-Mail:</p>
+<ul>
+  <li><strong>Flüge als Text</strong>: Datum, Zeiten, Flugplätze, Kennzeichen, Namen der Besatzung, Landungen, Flugbuchzeiten, Zählerstände und bei F-Schlepps Angaben der F-Schlepp-Karte, aber keine Fotos.</li>
+  <li><strong>Flugbuch als CSV-Datei</strong>: die Einträge des gewählten Zeitraums mit Datum, Zeiten, Flugplätzen, Luftfahrzeug, Namen von verantwortlichem Piloten und Begleiter und Bemerkungen. In der App bleibt höchstens die zuletzt erzeugte Datei als Zwischenspeicher.</li>
+  <li><strong>Sensoraufzeichnungen</strong>: die in Abschnitt 3.4 beschriebenen Dateien einschließlich des gesamten Flugwegs.</li>
+  <li><strong>BWLV-Dokumentation</strong>: das in Abschnitt 3.8 beschriebene PDF.</li>
+</ul>
+<p>Was danach mit den Daten geschieht, bestimmen die gewählte App und der Empfänger; es gelten deren Datenschutzerklärungen. Bitte beachten Sie, dass die Daten Namen anderer Personen enthalten können.</p>
 
 <h2>4. Speicherdauer und Löschung</h2>
 <p>Ihre Daten bleiben auf dem Gerät, bis Sie sie in der App löschen, die App-Daten in den Android-Einstellungen löschen oder die App deinstallieren. Mit der Deinstallation werden alle Daten der App vom Gerät entfernt.</p>
 
 <h2>5. Weitergabe an andere Apps (Synchronisations-Plugin)</h2>
-<p>Kniebrett stellt Flugdaten einschließlich der Namen von Pilot und Copilot sowie die Fotos der F-Schlepp-Karte über eine Schnittstelle bereit, damit ein separat installiertes Synchronisations-Plugin sie lesen kann, etwa um Flüge an die Vereinsverwaltung zu übertragen. Nur Apps, die dafür die Berechtigung von Kniebrett anfordern, können auf diese Schnittstelle zugreifen. Was ein solches Plugin mit den Daten macht, richtet sich nach dessen eigener Datenschutzerklärung.</p>
+<p>Kniebrett stellt abgeschlossene Flüge über eine Schnittstelle bereit: Datum, Zeiten, Flugplätze, Kennzeichen, Landungen, Zählerstände, Kraftstoff und Öl, die Namen von Pilot und Copilot und die Rolle des Copiloten, ob es ein Schulflug war, sowie die Angaben der F-Schlepp-Karte mit den Fotos beider Seiten. Die Schnittstelle ist dafür da, damit ein separat installiertes Synchronisations-Plugin die Flüge lesen kann, etwa um Flüge an die Vereinsverwaltung zu übertragen. Nur Apps, die dafür die Berechtigung von Kniebrett anfordern, können auf diese Schnittstelle zugreifen; Android erteilt sie bei der Installation, ohne noch einmal zu fragen. Was ein solches Plugin mit den Daten macht, richtet sich nach dessen eigener Datenschutzerklärung.</p>
 
 <h2>6. Android-Datensicherung</h2>
-<p>Wenn Sie in Android die automatische Sicherung („Google One-Backup“ bzw. „Sicherung in Google Drive“) aktiviert haben, kann Android die Daten der App verschlüsselt in Ihrem Google-Konto sichern und auf einem neuen Gerät wiederherstellen. Diese Sicherung steuern Sie in den Android-Einstellungen; der Entwickler hat darauf keinen Zugriff.</p>
+<p>Wenn Sie in Android die automatische Sicherung („Google One-Backup“ bzw. „Sicherung in Google Drive“) aktiviert haben, kann Android die Daten der App, einschließlich Fotos und Sensoraufzeichnungen, verschlüsselt in Ihrem Google-Konto sichern und auf einem neuen Gerät wiederherstellen. Diese Sicherung steuern Sie in den Android-Einstellungen; der Entwickler hat darauf keinen Zugriff.</p>
 
 <h2>7. Berechtigungen</h2>
 <ul>
@@ -104,7 +128,7 @@ E-Mail: tim.oliver.schmidt@gmail.com
 <p>Sie haben außerdem das Recht, sich bei einer Datenschutz-Aufsichtsbehörde zu beschweren, zum Beispiel beim Landesbeauftragten für den Datenschutz und die Informationsfreiheit Baden-Württemberg.</p>
 
 <h2>10. Änderungen</h2>
-<p>Wenn sich die Funktionen der App ändern, wird diese Datenschutzerklärung angepasst. Es gilt die jeweils hier veröffentlichte Fassung.</p>
+<p>Wenn sich die Funktionen der App ändern, wird diese Datenschutzerklärung angepasst. Sie finden sie in der App unter „Mehr“ in der Fassung, die zur installierten Version gehört, und im Internet in der jeweils aktuellen Fassung.</p>
 </main>
 </body>
 </html>
